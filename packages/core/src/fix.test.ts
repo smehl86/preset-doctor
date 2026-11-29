@@ -406,6 +406,7 @@ describe('planFixes', () => {
         },
       ],
       warnings: [],
+      systemPresets: 'ok',
       systemVersion: '02.08.00.06',
       systemIndexRead: true,
       slicer: 'bambu',
