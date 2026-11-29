@@ -3,7 +3,7 @@
 **Finds and repairs custom presets (filament, process and printer) that disappeared after an
 update, for Bambu Studio and OrcaSlicer.**
 
-Free, open source, works offline. Windows and macOS. Not affiliated with Bambu Lab or the OrcaSlicer project.
+Free, open source, works offline. Windows, and macOS (experimental). Not affiliated with Bambu Lab or the OrcaSlicer project.
 
 | Before | After |
 |---|---|
@@ -72,7 +72,7 @@ isn't supported yet.
 
 Get the app from **[GitHub Releases](https://github.com/smehl86/preset-doctor/releases)**:
 - **Windows:** Download the portable `.exe` (`PresetDoctor-<version>-portable.exe`). There is nothing to install: double-click to run.
-- **macOS:** Download the `.dmg` (`PresetDoctor-<version>-arm64.dmg` for Apple Silicon M1/M2/M3/M4, or `PresetDoctor-<version>-x64.dmg` for Intel Macs). Open the DMG and drag Preset Doctor to your Applications folder.
+- **macOS (experimental):** The Mac build is unsigned and hasn't been tested on every Mac yet; please [report problems](https://github.com/smehl86/preset-doctor/issues). Download the `.dmg` (`PresetDoctor-<version>-arm64.dmg` for Apple Silicon M1/M2/M3/M4, or `PresetDoctor-<version>-x64.dmg` for Intel Macs). Open the DMG and drag Preset Doctor to your Applications folder.
 
 **"Windows protected your PC"**: Windows shows this for apps without a paid code-signing
 certificate, and Preset Doctor doesn't have one. Click **More info**, then **Run anyway**.
@@ -271,8 +271,9 @@ One rare case: if a repaired preset's cloud copy was deleted (say, from another 
 may delete the repaired file the next time you log in. Restore it from Preset Doctor's backup.
 
 **Does it work with OrcaSlicer, or on Mac?**
-OrcaSlicer, yes (see [Which slicers](#which-slicers)); Mac and Linux, not yet. It supports Bambu
-Studio and OrcaSlicer on Windows: filament, process and printer presets.
+OrcaSlicer, yes (see [Which slicers](#which-slicers)). Mac works but is experimental (unsigned, less
+tested); Linux isn't supported yet. It supports Bambu Studio and OrcaSlicer on Windows and macOS:
+filament, process and printer presets.
 
 **OrcaSlicer 2.5 says its built-in presets are "packed". What changes?**
 OrcaSlicer 2.5 can ship a vendor's built-in presets as one packed `.opc` file instead of a folder
