@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0 (2026-11-29)
+
+### Added
+
+- **macOS support (experimental).** The desktop app now builds for macOS (DMG and ZIP, Apple
+  Silicon and Intel) with a native application menu and window behavior. The Mac build is
+  unsigned and has had less testing than the Windows one; see the README for how to open it.
+  Thanks to Greg Lawrence.
+- **Retarget presets made for printers you haven't added.** A preset flagged under rule R2 whose
+  parent belongs to an uninstalled printer (for example `@BBL X1C`) can now be switched to the
+  matching system preset for a printer you have. Candidates are matched by nozzle size and rated
+  high or medium confidence; one is preselected only when a single printer model fits. Repairs
+  update `inherits` and the `.info` `base_id` through the usual backup and stale-file checks.
+  Thanks to Greg Lawrence.
+
+### Changed
+
+- Dependency updates (Electron 45.5, Vite 8.3.8, Vitest 5.1.2, others).
+
 ## 0.2.1 (2026-11-11)
 
 ### Fixed

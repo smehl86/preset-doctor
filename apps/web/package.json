@@ -1,6 +1,6 @@
 {
   "name": "@preset-doctor/web",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Preset Doctor in the browser (GitHub Pages): repairs a copy of the Bambu Studio or OrcaSlicer folder.",
   "license": "MIT",
