@@ -4,6 +4,7 @@ import {
   displayName,
   fixesFor,
   hasFix,
+  tickablePaths,
   typeOf,
   TYPE_TERMS,
   type Filter,
@@ -46,13 +47,8 @@ export function FindingsTable(props: Props) {
   const { rows, byPath, selection, selectedPath } = props;
   const slicer = useSlicer();
   // Only the rows listed now: a search or filter narrows what "Select all" ticks.
-  const fixablePaths = rows
-    .filter((p) => hasFix(fixesFor(byPath.get(p.path) ?? [])))
-    .map((p) => p.path);
-  const ticked = fixablePaths.filter((p) => {
-    const choice = choiceFor(p, fixesFor(byPath.get(p) ?? []), selection.picks);
-    return Boolean(selection.checked[p]) && choice !== null;
-  }).length;
+  const tickable = tickablePaths(rows, byPath, selection.picks);
+  const ticked = tickable.filter((p) => selection.checked[p]).length;
   return (
     <section className="table-card" aria-label="Presets">
       {props.tabs.length > 1 && (
@@ -97,14 +93,14 @@ export function FindingsTable(props: Props) {
             All presets ({props.totalCount})
           </button>
         </div>
-        {fixablePaths.length > 0 && (
+        {tickable.length > 0 && (
           <div className="select-tools" role="group" aria-label="Select for repair">
             <button
               type="button"
               className="btn small"
-              disabled={ticked === fixablePaths.length}
+              disabled={ticked === tickable.length}
               title="Tick every repair in the list below"
-              onClick={() => props.onToggleMany(fixablePaths, true)}
+              onClick={() => props.onToggleMany(tickable, true)}
               data-testid="select-all"
             >
               Select all
@@ -114,7 +110,7 @@ export function FindingsTable(props: Props) {
               className="btn small"
               disabled={ticked === 0}
               title="Untick every repair in the list below"
-              onClick={() => props.onToggleMany(fixablePaths, false)}
+              onClick={() => props.onToggleMany(tickable, false)}
               data-testid="select-none"
             >
               Select none
@@ -191,12 +187,11 @@ export function FindingsTable(props: Props) {
                         <input
                           type="checkbox"
                           checked={checked}
+                          disabled={choice === null}
                           title={
-                            checked
-                              ? 'Include in "Fix selected"'
-                              : choice === null
-                                ? 'Click to select recommended repair'
-                                : 'Include in "Fix selected"'
+                            choice === null
+                              ? 'Pick a replacement in the details first'
+                              : 'Include in "Fix selected"'
                           }
                           aria-label={`Repair ${displayName(p)}`}
                           onChange={(e) => props.onToggle(p.path, e.target.checked)}
